@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <div class="calculator-shell">
+    <div class="mic-panel">
+      <button class="mic-button" id="mic-button" type="button" aria-label="Microphone">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 14a3 3 0 0 0 3-3V7a3 3 0 1 0-6 0v4a3 3 0 0 0 3 3Zm5-3a1 1 0 1 0-2 0 3 3 0 1 1-6 0 1 1 0 1 0-2 0 5.01 5.01 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5.01 5.01 0 0 0 17 11Z" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="calculator">
+      <div class="display" id="display">0</div>
+
+      <div class="buttons">
+        <button class="op-light" data-action="AC">AC</button>
+        <button class="op-light" data-action="C">C</button>
+        <button class="op-light" data-action="sqrt">&#8730;</button>
+        <button class="op-light" data-action="percent">%</button>
+
+        <button class="num" data-value="7">7</button>
+        <button class="num" data-value="8">8</button>
+        <button class="num" data-value="9">9</button>
+        <button class="op-light" data-value="/">&#247;</button>
+
+        <button class="num" data-value="4">4</button>
+        <button class="num" data-value="5">5</button>
+        <button class="num" data-value="6">6</button>
+        <button class="op-light" data-value="*">&times;</button>
+
+        <button class="num" data-value="1">1</button>
+        <button class="num" data-value="2">2</button>
+        <button class="num" data-value="3">3</button>
+        <button class="op-light" data-value="-">&minus;</button>
+
+        <button class="num" data-value="0">0</button>
+        <button class="num" data-value=".">.</button>
+        <button class="op-dark" data-value="=">=</button>
+        <button class="op-light" data-value="+">+</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.calculatorVoiceSynonyms = {{ voice_synonyms | safe }};
+    window.calculatorSpokenLabels = {{ spoken_labels | safe }};
+  </script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
